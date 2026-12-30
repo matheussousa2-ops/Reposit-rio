@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Áreas de figuras planas: ver para entender</title>
+<style>
+:root{
+  --bg:#F5F3EE; --panel:#FFFFFF; --ink:#1F2733; --muted:#5F6875; --line:#E2DED5;
+  --blue:#2457A6; --red:#C2412D; --green:#2E7D4F; --gold:#B7791F;
+  --fb:rgba(36,87,166,.17); --fr:rgba(194,65,45,.17); --fg:rgba(46,125,79,.15); --fy:rgba(183,121,31,.20);
+  --track:#D9DDE3;
+}
+[data-theme="dark"]{
+  --bg:#141B24; --panel:#1C2633; --ink:#EEF1F5; --muted:#A7B1BE; --line:#33414F;
+  --blue:#82AAF0; --red:#F08C78; --green:#6CC99A; --gold:#F0BE62;
+  --fb:rgba(130,170,240,.22); --fr:rgba(240,140,120,.22); --fg:rgba(108,201,154,.20); --fy:rgba(240,190,98,.22);
+  --track:#3A4757;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.stage{position:absolute;width:1280px;height:720px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:center}
+.slide{position:absolute;inset:0;padding:40px 56px 70px;display:none;font-size:22px;line-height:1.4}
+.slide.active{display:block;animation:fin .3s ease}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.kick{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:50px;line-height:1.2;margin:10px 0 26px}
+h2{font-size:34px;line-height:1.2;margin:6px 0 20px}
+.sub{font-size:25px;color:var(--muted);max-width:900px;margin:0 0 40px}
+.row{display:flex;gap:34px;align-items:flex-start}
+.col{width:566px;flex:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card p{margin:0 0 14px}
+.card p:last-child{margin-bottom:0}
+.fig{height:384px;padding:0;display:flex;align-items:center;justify-content:center}
+.fig svg{width:100%;height:100%;display:block}
+.f{color:var(--blue);font-weight:700}
+.warn{color:var(--red);font-weight:700;font-size:20px}
+.q{color:var(--muted);font-size:19px}
+.m{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-style:italic}
+ul.l{margin:0;padding-left:24px} ul.l li{margin:5px 0}
+.ctl{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:18px;color:var(--muted);flex-wrap:wrap}
+.ctl input[type=range]{width:150px;accent-color:var(--blue)}
+.par{display:inline-flex;align-items:center;gap:14px;white-space:nowrap}
+.lic{font-size:17px;color:var(--muted);margin:22px 0 0}
+.lic a{color:var(--blue)}
+.btn{font:inherit;font-size:18px;padding:6px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover,.btn.on{border-color:var(--blue);color:var(--blue)}
+.quote{border-left:4px solid var(--red);padding:2px 0 2px 14px;margin:0 0 16px}
+.hide{display:none}
+.howto{font-size:19px;max-width:760px}
+table.sint{border-collapse:collapse;width:100%;font-size:21px}
+table.sint td{padding:3px 0}
+table.sint td.m{width:46%}
+.lab{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-style:italic;font-size:18px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.lab.h{fill:var(--gold)} .lab.r{fill:var(--red)} .lab.g{fill:var(--green)}
+footer{position:absolute;left:18px;right:18px;bottom:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.nav{position:fixed;right:14px;top:12px;display:flex;gap:8px;z-index:5}
+.nav button{font:inherit;font-size:15px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;opacity:.85}
+.nav button:hover{opacity:1;border-color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kick">Recurso educacional digital · Geometria · Ensino Médio</div>
+  <h1>Áreas de figuras planas:<br>ver para entender</h1>
+  <p class="sub">Decompor, recompor e comparar figuras para chegar às fórmulas, e aprender a desconfiar de uma resposta pronta.</p>
+  <div class="card howto"><b>Como usar</b>: seta → ou espaço avança, ← volta. <b>T</b> troca o tema claro/escuro, <b>F</b> abre em tela cheia. Os controles deslizantes de cada tela movem as figuras.</div>
+  <p class="lic">Licença: <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="license noopener">Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</a></p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kick">Roteiro</div>
+  <h2>Uma ideia só, seis figuras</h2>
+  <div class="row">
+    <div class="card col"><ul class="l">
+      <li>O que é medir uma área</li>
+      <li>Retângulo: contar quadradinhos</li>
+      <li>Paralelogramo: cortar e transladar</li>
+      <li>Triângulo e trapézio: duplicar e girar</li>
+      <li>Losango: o retângulo das diagonais</li>
+      <li>Círculo: fatiar e reorganizar</li>
+    </ul></div>
+    <div class="card col"><ul class="l">
+      <li style="color:var(--red)">A IA respondeu isto. Está certo?</li>
+      <li>Como conferir uma resposta ou figura gerada por IA</li>
+      <li>Desafio de composição</li>
+      <li>Perguntas de saída</li>
+    </ul>
+    <p class="q" style="margin-top:16px">Ideia que atravessa tudo: cortar e remontar uma figura <b>não muda a sua área</b>.</p></div>
+  </div>
+</section>
+
+<!-- 3 retângulo -->
+<section class="slide">
+  <div class="kick">1 · Retângulo</div>
+  <h2>Área é quantos quadradinhos cabem</h2>
+  <div class="row">
+    <div class="col"><div class="card fig"><svg id="s3" viewBox="0 0 440 300"></svg></div>
+      <div class="ctl">base <input type="range" id="r3b" min="1" max="10" value="6" style="width:90px"> altura <input type="range" id="r3h" min="1" max="7" value="4" style="width:90px"> girar a figura <input type="range" id="r3a" min="0" max="360" step="5" value="0" style="width:90px"></div></div>
+    <div class="card col">
+      <p>Unidade de área: um quadrado de lado 1.</p>
+      <p>Num retângulo de base <span class="m">b</span> e altura <span class="m">h</span> cabem <span class="m">h</span> fileiras de <span class="m">b</span> quadradinhos.</p>
+      <p class="f" id="t3"></p>
+      <p class="q">Pergunta: se a base dobra e a altura cai pela metade, o que acontece com a área?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 paralelogramo -->
+<section class="slide">
+  <div class="kick">2 · Paralelogramo</div>
+  <h2>Cortar um triângulo e levar para o outro lado</h2>
+  <div class="row">
+    <div class="col"><div class="card fig"><svg id="s4" viewBox="0 0 440 300"></svg></div>
+      <div class="ctl"><span class="par">transladar <input type="range" id="r4t" min="0" max="100" value="0" style="width:90px"></span> <span class="par">inclinação <input type="range" id="r4s" min="0" max="100" value="35" style="width:90px"></span> <span class="par">girar a figura <input type="range" id="r4a" min="0" max="360" step="5" value="20" style="width:90px"></span></div></div>
+    <div class="card col">
+      <p>O triângulo cortado à esquerda encaixa à direita: o paralelogramo vira um retângulo de mesma <b>base</b> e mesma <b>altura</b>.</p>
+      <p class="f">A = b · h</p>
+      <p class="warn">Atenção: a altura é o segmento perpendicular à base, não o lado inclinado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 triângulo -->
+<section class="slide">
+  <div class="kick">3 · Triângulo</div>
+  <h2>Dois triângulos iguais formam um paralelogramo</h2>
+  <div class="row">
+    <div class="col"><div class="card fig"><svg id="s5" viewBox="0 0 440 300"></svg></div>
+      <div class="ctl"><span class="par">girar a cópia <input type="range" id="r5g" min="0" max="180" value="0" style="width:90px"></span> <span class="par">mover o vértice <input type="range" id="r5v" min="-60" max="160" value="30" style="width:90px"></span> <span class="par">girar a figura <input type="range" id="r5a" min="0" max="360" step="5" value="20" style="width:90px"></span></div></div>
+    <div class="card col">
+      <p>Uma cópia girada 180° completa um paralelogramo de base <span class="m">b</span> e altura <span class="m">h</span>. O triângulo é metade dele.</p>
+      <p class="f">A = b · h / 2</p>
+      <p style="font-size:20px">Mova o vértice de cima numa reta paralela à base: a forma muda, a área <b>não</b>. Por quê?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 trapézio -->
+<section class="slide">
+  <div class="kick">4 · Trapézio</div>
+  <h2>Duplicar e girar de novo</h2>
+  <div class="row">
+    <div class="col"><div class="card fig"><svg id="s6" viewBox="0 0 440 300"></svg></div>
+      <div class="ctl">girar a cópia <input type="range" id="r6g" min="0" max="180" value="0" style="width:110px"> girar a figura <input type="range" id="r6a" min="0" max="360" step="5" value="20" style="width:110px"></div></div>
+    <div class="card col">
+      <p>Trapézio de bases <span class="m">B</span> e <span class="m">b</span> e altura <span class="m">h</span>. A cópia girada forma um paralelogramo de base <span class="m">B + b</span>.</p>
+      <p class="f">A = (B + b) · h / 2</p>
+      <p style="font-size:20px">Teste: se <span class="m">b</span> vai a zero, o trapézio vira o quê? A fórmula concorda?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 losango -->
+<section class="slide">
+  <div class="kick">5 · Losango</div>
+  <h2>O losango ocupa metade do retângulo das diagonais</h2>
+  <div class="row">
+    <div class="col"><div class="card fig"><svg id="s7" viewBox="0 0 440 300"></svg></div>
+      <div class="ctl">diagonal maior <input type="range" id="r7D" min="2" max="10" value="8" style="width:130px"> menor <input type="range" id="r7d" min="2" max="6" value="5" style="width:130px"></div></div>
+    <div class="card col">
+      <p>As diagonais, junto com os lados do losango, dividem o retângulo <span class="m">D × d</span> em oito triângulos iguais; quatro deles formam o losango.</p>
+      <p class="f" id="t7"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 círculo -->
+<section class="slide">
+  <div class="kick">6 · Círculo</div>
+  <h2>Fatiar o círculo e arrumar as fatias</h2>
+  <div class="row">
+    <div class="col"><div class="card fig"><svg id="s8" viewBox="0 0 440 300"></svg></div>
+      <div class="ctl">número de fatias <input type="range" id="r8n" min="2" max="24" value="12"> <span id="t8n"></span></div></div>
+    <div class="card col">
+      <p>Com mais fatias, a figura arrumada se aproxima de um retângulo de base <span class="m">π r</span> (meia circunferência) e altura <span class="m">r</span>.</p>
+      <p class="f">A = π r · r = π r²</p>
+      <p class="q">É uma aproximação que melhora sem fim: a ideia de limite aparece aqui, de forma visual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 IA -->
+<section class="slide">
+  <div class="kick">Uso crítico da IA</div>
+  <h2>A IA respondeu isto. Está certo?</h2>
+  <div class="row">
+    <div class="card col" style="font-size:20px">
+      <p><b>Pergunta feita a um assistente:</b> um paralelogramo tem lados de 8 cm e 5 cm, com ângulo de 30° entre eles. Qual é a área?</p>
+      <div class="quote"><b>Resposta (exemplo construído para a aula):</b><br>“Basta multiplicar os lados: A = 8 · 5 = 40 cm².”</div>
+      <p><button class="btn" id="b9">mostrar a análise</button></p>
+      <p id="a9" class="hide">O erro: 5 cm é o lado inclinado, não a altura. A altura é 5 · sen 30° = 2,5 cm, então <span class="f">A = 8 · 2,5 = 20 cm²</span>. A resposta só valeria se o ângulo fosse 90°.</p>
+    </div>
+    <div class="col"><div class="card fig"><svg id="s9" viewBox="0 0 440 300"></svg></div>
+      <div class="ctl">ângulo <input type="range" id="r9a" min="10" max="90" value="30" style="width:110px"> girar a figura <input type="range" id="r9r" min="0" max="360" step="5" value="20" style="width:110px"> <span id="t9"></span></div></div>
+  </div>
+</section>
+
+<!-- 10 roteiro de conferência -->
+<section class="slide">
+  <div class="kick">Uso crítico da IA</div>
+  <h2>Antes de confiar numa resposta ou figura gerada por IA</h2>
+  <div class="row">
+    <div class="card col"><ul class="l">
+      <li><b>Os dados batem com a figura?</b> Medidas, ângulos e proporções do desenho.</li>
+      <li><b>A altura é perpendicular à base?</b> É o erro mais comum.</li>
+      <li><b>As unidades fecham?</b> cm × cm = cm².</li>
+      <li><b>Outro caminho dá o mesmo valor?</b> Decompor, quadricular, outra fórmula.</li>
+      <li><b>E no caso extremo?</b> Ângulo de 90°, base zero, figura degenerada.</li>
+    </ul></div>
+    <div class="card col">
+      <p>A IA pode ajudar a <b>gerar exemplos, figuras e exercícios</b>, mas quem decide se estão corretos é você.</p>
+      <p class="q">Imagens geradas por IA costumam errar medidas, ângulos e rótulos. Uma figura bonita não é uma figura correta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 desafio -->
+<section class="slide">
+  <div class="kick">Desafio</div>
+  <h2>Hexágono regular de lado 4: qual é a área?</h2>
+  <div class="row">
+    <div class="col"><div class="card fig"><svg id="s11" viewBox="0 0 440 300"></svg></div>
+      <div class="ctl"><button class="btn" id="b11d">dica</button> <button class="btn" id="b11r">resposta</button></div></div>
+    <div class="card col">
+      <p>Use só o que vimos: decompor em figuras conhecidas.</p>
+      <p id="d11" class="hide">Dica: o hexágono se divide em 6 triângulos equiláteros de lado 4. A altura de cada um é 2√3 (Pitágoras).</p>
+      <p id="x11" class="hide"><span class="f">A = 6 · (4 · 2√3 / 2) = 24√3 ≈ 41,6</span></p>
+      <p class="q">Peça a uma IA a mesma conta e compare. Se vier diferente, descubra onde está o erro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 fechamento -->
+<section class="slide">
+  <div class="kick">Fechamento</div>
+  <h2>O que fica</h2>
+  <div class="row">
+    <div class="card col"><table class="sint">
+      <tr><td>Retângulo</td><td class="m">b · h</td></tr>
+      <tr><td>Paralelogramo</td><td class="m">b · h</td></tr>
+      <tr><td>Triângulo</td><td class="m">b · h / 2</td></tr>
+      <tr><td>Trapézio</td><td class="m">(B + b) · h / 2</td></tr>
+      <tr><td>Losango</td><td class="m">D · d / 2</td></tr>
+      <tr><td>Círculo</td><td class="m">π r²</td></tr>
+    </table></div>
+    <div class="card col">
+      <p style="margin-bottom:6px"><b>Perguntas de saída</b></p>
+      <ul class="l" style="font-size:20px">
+        <li>Por que as fórmulas do retângulo, do paralelogramo, do triângulo e do trapézio usam a altura e não o lado inclinado? E o que usam o losango e o círculo no lugar dela?</li>
+        <li>Como você explicaria a fórmula do trapézio sem decorá-la?</li>
+        <li>Que pergunta você faria a uma IA para checar a resposta dela?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="foot"><span>Áreas de figuras planas: ver para entender</span><span id="pg"></span></footer>
+</div>
+<div class="nav"><button id="bt" title="Tema claro/escuro (T)">tema</button><button id="bp" title="Anterior (←)">← anterior</button><button id="bn" title="Próximo (→)">próximo →</button></div>
+
+<script>
+const S=[...document.querySelectorAll('.slide')], N=S.length; let cur=0;
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const fmt=(x,d=1)=>x.toFixed(d).replace('.',',');
+function el(svg,tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;}
+function poly(svg,pts,stroke,fill,extra={}){return el(svg,'polygon',Object.assign({points:pts.map(p=>p.join(',')).join(' '),stroke,fill,'stroke-width':2,'stroke-linejoin':'round'},extra));}
+function line(svg,a,b,stroke,extra={}){return el(svg,'line',Object.assign({x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke,'stroke-width':2},extra));}
+const C=()=>{const s=getComputedStyle(document.documentElement);const g=n=>s.getPropertyValue(n).trim();return{blue:g('--blue'),red:g('--red'),green:g('--green'),gold:g('--gold'),fb:g('--fb'),fr:g('--fr'),fg:g('--fg'),fy:g('--fy'),ink:g('--ink'),muted:g('--muted')};};
+const rot=(p,c,a)=>{const s=Math.sin(a),k=Math.cos(a),x=p[0]-c[0],y=p[1]-c[1];return[c[0]+x*k-y*s,c[1]+x*s+y*k];};
+const DASH={'stroke-dasharray':'5 4'};
+/* giro da figura: gira só as formas; rótulos ficam em pé, ao lado da figura */
+function frame(s,deg,pts,draw){
+  const a=deg*Math.PI/180,m=24;
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x1=Math.min(...xs)-m,x2=Math.max(...xs)+m,y1=Math.min(...ys)-m,y2=Math.max(...ys)+m;
+  const bw=x2-x1,bh=y2-y1,cx=(x1+x2)/2,cy=(y1+y2)/2;
+  const w=Math.abs(bw*Math.cos(a))+Math.abs(bh*Math.sin(a)),h=Math.abs(bw*Math.sin(a))+Math.abs(bh*Math.cos(a));
+  const k=Math.min(1,420/w,282/h);
+  const g=el(s,'g',{transform:`translate(220 150) rotate(${deg}) scale(${k}) translate(${-cx} ${-cy})`});
+  draw(g);
+  return p=>{const q=rot([(p[0]-cx)*k,(p[1]-cy)*k],[0,0],a);return[220+q[0],150+q[1]];};
+}
+function rotulo(s,T,p,txt,cls,dx=0,dy=0){const q=T(p);el(s,'text',{x:q[0]+dx,y:q[1]+dy+6,'text-anchor':'middle',class:cls},txt);}
+
+
+/* 3 retângulo */
+function r3(){const s=$('s3');s.innerHTML='';const c=C();const b=+$('r3b').value,h=+$('r3h').value,u=30,ang=+$('r3a').value;
+  const x0=(440-b*u)/2, top=145-h*u/2;
+  const T=frame(s,ang,[[x0-34,top],[x0+b*u,top+h*u+24]],g=>{
+    for(let i=0;i<b;i++)for(let j=0;j<h;j++)el(g,'rect',{x:x0+i*u,y:top+j*u,width:u,height:u,fill:c.fb,stroke:c.blue,'stroke-width':1});
+    el(g,'rect',{x:x0,y:top,width:b*u,height:h*u,fill:'none',stroke:c.blue,'stroke-width':2.5});});
+  rotulo(s,T,[x0+b*u/2,top+h*u+28],'b = '+b,'lab');
+  rotulo(s,T,[x0-26,top+h*u/2],'h = '+h,'lab h');
+  $('t3').textContent='A = b · h = '+b+' · '+h+' = '+(b*h)+' quadradinho'+(b*h>1?'s':'');}
+
+/* 4 paralelogramo */
+function r4(){const s=$('s4');s.innerHTML='';const c=C();const t=+$('r4t').value/100,off=+$('r4s').value/100*110,B=200,H=150,x0=(440-B-off)/2,y0=225,ang=+$('r4a').value;
+  const P=(x,y)=>[x0+x,y0-y];
+  const T=frame(s,ang,[P(0,-24),P(B+off,H)],g=>{
+    poly(g,[P(off,0),P(B,0),P(B+off,H),P(off,H)],c.blue,c.fb);
+    const d=t*B;poly(g,[P(0+d,0),P(off+d,0),P(off+d,H)],c.red,c.fr);
+    poly(g,[P(0,0),P(B,0),P(B+off,H),P(off,H)],c.muted,'none',Object.assign({'stroke-width':1},DASH));
+    line(g,P(off,0),P(off,H),c.gold,DASH);});
+  rotulo(s,T,P(off+9,H/2),'h','lab h');
+  rotulo(s,T,P(B/2+t*off,-26),'b','lab');}
+
+/* 5 triângulo */
+function r5(){const s=$('s5');s.innerHTML='';const c=C();const g=+$('r5g').value*Math.PI/180,v=+$('r5v').value,B=170,H=130,x0=60,y0=240,ang=+$('r5a').value;
+  const A=[x0,y0],Bp=[x0+B,y0],Cp=[x0+v,y0-H];
+  const M=[(Bp[0]+Cp[0])/2,(Bp[1]+Cp[1])/2];
+  const R=Math.max(...[A,Bp,Cp].map(p=>Math.hypot(p[0]-M[0],p[1]-M[1])));
+  const T=frame(s,ang,[[M[0]-R,M[1]-R],[M[0]+R,M[1]+R],A,Bp,Cp,[x0-30,y0+24]],G=>{
+    line(G,[x0-70,y0-H],[x0+B+60,y0-H],c.muted,{'stroke-width':1,'stroke-dasharray':'3 4'});
+    poly(G,[A,Bp,Cp],c.blue,c.fb);
+    poly(G,[A,Bp,Cp].map(p=>rot(p,M,g)),c.green,c.fg);
+    line(G,[Cp[0],y0],Cp,c.gold,DASH);
+    if(Cp[0]<A[0])line(G,A,[Cp[0],y0],c.muted,{'stroke-width':1,'stroke-dasharray':'3 4'});
+    if(Cp[0]>Bp[0])line(G,Bp,[Cp[0],y0],c.muted,{'stroke-width':1,'stroke-dasharray':'3 4'});});
+  rotulo(s,T,[Cp[0]+12,y0-H/2],'h','lab h');
+  rotulo(s,T,[x0+B/2,y0+30],'b','lab');}
+
+/* 6 trapézio */
+function r6(){const s=$('s6');s.innerHTML='';const c=C();const g=+$('r6g').value*Math.PI/180,Bb=170,bb=95,H=120,o=35,x0=30,y0=215,ang=+$('r6a').value;
+  const P=(x,y)=>[x0+x,y0-y];const Tz=[P(0,0),P(Bb,0),P(o+bb,H),P(o,H)];
+  const M=[(Tz[1][0]+Tz[2][0])/2,(Tz[1][1]+Tz[2][1])/2];
+  const R=Math.max(...Tz.map(p=>Math.hypot(p[0]-M[0],p[1]-M[1])));
+  const T=frame(s,ang,[[M[0]-R,M[1]-R],[M[0]+R,M[1]+R],P(0,-26),P(0,H+22)],G=>{
+    poly(G,Tz,c.blue,c.fb);
+    poly(G,Tz.map(p=>rot(p,M,g)),c.green,c.fg);
+    line(G,P(o,0),P(o,H),c.gold,DASH);});
+  rotulo(s,T,P(o+13,H/2),'h','lab h');
+  rotulo(s,T,P(Bb/2,-28),'B','lab');
+  rotulo(s,T,P(o+bb/2,H+16),'b','lab');}
+
+/* 7 losango */
+function r7(){const s=$('s7');s.innerHTML='';const c=C();const D=+$('r7D').value,d=+$('r7d').value,u=30,cx=220,cy=150,w=D*u,h=d*u;
+  el(s,'rect',{x:cx-w/2,y:cy-h/2,width:w,height:h,fill:c.fy,stroke:c.gold,'stroke-width':2});
+  poly(s,[[cx-w/2,cy],[cx,cy-h/2],[cx+w/2,cy],[cx,cy+h/2]],c.blue,c.fb);
+  line(s,[cx-w/2,cy],[cx+w/2,cy],c.red,DASH);line(s,[cx,cy-h/2],[cx,cy+h/2],c.green,DASH);
+  el(s,'text',{x:cx+w/4,y:cy-8,'text-anchor':'middle',class:'lab r'},'D = '+D);
+  el(s,'text',{x:cx+8,y:cy+h/4+6,class:'lab g'},'d = '+d);
+  const A=D*d/2;$('t7').textContent='A = D · d / 2 = '+D+' · '+d+' / 2 = '+fmt(A,Number.isInteger(A)?0:1);}
+
+/* 8 círculo */
+function sector(s,P,dir,r,a,fill,stroke){const p1=[P[0]+r*Math.cos(dir-a/2),P[1]+r*Math.sin(dir-a/2)],p2=[P[0]+r*Math.cos(dir+a/2),P[1]+r*Math.sin(dir+a/2)];
+  el(s,'path',{d:`M${P[0]},${P[1]} L${p1[0]},${p1[1]} A${r},${r} 0 0 1 ${p2[0]},${p2[1]} Z`,fill,stroke,'stroke-width':1,'stroke-linejoin':'round'});}
+function r8(){const s=$('s8');s.innerHTML='';const c=C();const n=2*+$('r8n').value,r=58,a=2*Math.PI/n;$('t8n').textContent=n+' fatias';
+  const O=[80,150];for(let i=0;i<n;i++)sector(s,O,i*a+a/2-Math.PI/2,r,a,i%2?c.fr:c.fb,i%2?c.red:c.blue);
+  const w=2*r*Math.sin(a/2),hc=r*Math.cos(a/2),x0=170,y0=150-r/2,half=n/2;
+  for(let j=0;j<half;j++){const ax=x0+w/2+j*w;sector(s,[ax,y0],Math.PI/2,r,a,c.fb,c.blue);sector(s,[ax+w/2,y0+hc],-Math.PI/2,r,a,c.fr,c.red);}
+  const L=half*w+w/2;
+  el(s,'text',{x:x0+L/2,y:y0+r+28,'text-anchor':'middle',class:'lab'},'≈ π r');
+  el(s,'text',{x:x0-14,y:y0+r/2+6,'text-anchor':'middle',class:'lab'},'r');}
+
+/* 9 IA */
+function r9(){const s=$('s9');s.innerHTML='';const c=C();const deg=+$('r9a').value,a=deg*Math.PI/180,u=26,b=8*u,l=5*u,x0=(440-b-l*Math.cos(a))/2,y0=210,ang=+$('r9r').value;
+  const P=[[x0,y0],[x0+b,y0],[x0+b+l*Math.cos(a),y0-l*Math.sin(a)],[x0+l*Math.cos(a),y0-l*Math.sin(a)]];
+  const hx=P[3][0];
+  const T=frame(s,ang,[[x0-40,y0-l*Math.sin(a)],[x0+b+l*Math.cos(a),y0+26]],g=>{
+    poly(g,P,c.blue,c.fb);line(g,[hx,y0],P[3],c.gold,DASH);});
+  rotulo(s,T,[hx+13,y0-l*Math.sin(a)/2],'h','lab h');
+  rotulo(s,T,[x0+l*Math.cos(a)/2-30,y0-l*Math.sin(a)/2-4],'5 cm','lab');
+  rotulo(s,T,[x0+b/2,y0+34],'8 cm','lab');
+  if(deg===90)el(s,'text',{x:220,y:290,'text-anchor':'middle',class:'lab r','font-style':'normal'},'90°: agora a altura é o próprio lado');
+  const h=5*Math.sin(a);$('t9').textContent='h = '+fmt(h,2)+' cm · A = '+fmt(8*h,1)+' cm²';}
+
+/* 11 hexágono */
+let dica=false;
+function r11(){const s=$('s11');s.innerHTML='';const c=C();const R=95,cx=220,cy=140;const V=[];for(let i=0;i<6;i++){const t=i*Math.PI/3;V.push([cx+R*Math.cos(t),cy+R*Math.sin(t)]);}
+  poly(s,V,c.blue,c.fb);
+  if(dica)V.forEach(p=>line(s,[cx,cy],p,c.red,DASH));
+  el(s,'text',{x:cx,y:cy+R*Math.sin(Math.PI/3)+26,'text-anchor':'middle',class:'lab'},'4');}
+
+const R={2:r3,3:r4,4:r5,5:r6,6:r7,7:r8,8:r9,10:r11};
+function all(){for(const k in R)R[k]();}
+document.querySelectorAll('input[type=range]').forEach(i=>i.addEventListener('input',all));
+$('b9').onclick=()=>{$('a9').classList.toggle('hide');$('b9').classList.toggle('on');};
+$('b11d').onclick=()=>{dica=!dica;$('d11').classList.toggle('hide',!dica);$('b11d').classList.toggle('on',dica);r11();};
+$('b11r').onclick=()=>{$('x11').classList.toggle('hide');$('b11r').classList.toggle('on');};
+
+function show(i){cur=Math.max(0,Math.min(N-1,i));S.forEach((s,k)=>s.classList.toggle('active',k===cur));$('pg').textContent=(cur+1)+' / '+N;}
+const next=()=>show(cur+1),prev=()=>show(cur-1);
+$('bn').onclick=next;$('bp').onclick=prev;
+function tema(){const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';all();}
+$('bt').onclick=tema;
+function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen&&document.exitFullscreen();}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;const k=e.key;
+  if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();next();}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev();}
+  else if(k==='t'||k==='T')tema(); else if(k==='f'||k==='F')fs();
+  else if(k==='Home')show(0); else if(k==='End')show(N-1);});
+let tx=null;addEventListener('touchstart',e=>{if(e.target.tagName!=='INPUT')tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)(dx<0?next:prev)();});
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);document.documentElement.style.setProperty('--k',k);$('stage').style.setProperty('--k',k);}
+addEventListener('resize',fit);fit();all();show(0);
+</script>
+</body>
+</html>
